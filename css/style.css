@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg-dark: #050508;
+    --surface: #0b0b11;
+    --surface-card: #12121a;
+    --border-color: #1f1f2e;
+    --chakra-orange: #ff5500;
+    --chakra-blue: #00aaff;
+    --crimson-dark: #2a0508;
+    --crimson-light: #660c13;
+    --text-gray: #94a3b8;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: #f8fafc;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-image: radial-gradient(circle at 50% 0%, var(--crimson-dark) 0%, transparent 50%);
+    background-attachment: fixed;
+}
+
+.ninja-font {
+    font-family: 'Cinzel', serif;
+}
+
+/* Effets de lueur premium */
+.glow-orange {
+    box-shadow: 0 0 25px -5px rgba(255, 85, 0, 0.2);
+    border-color: rgba(255, 85, 0, 0.4) !important;
+}
+
+.glow-orange:hover {
+    box-shadow: 0 0 30px 2px rgba(255, 85, 0, 0.4);
+    border-color: var(--chakra-orange) !important;
+}
+
+.text-glow-orange {
+    text-shadow: 0 0 10px rgba(255, 85, 0, 0.6);
+}
+
+/* Menu de navigation actif */
+.nav-link {
+    position: relative;
+    transition: color 0.3s;
+}
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--chakra-orange);
+    transition: width 0.3s;
+}
+.nav-link:hover::after, .nav-link.active::after {
+    width: 100%;
+}
+
+/* Accordéons pour le règlement */
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s cubic-bezier(0, 1, 0, 1);
+}
+.accordion-item.active .accordion-content {
+    max-height: 1000px;
+    transition: max-height 1s cubic-bezier(1, 0, 1, 0);
+}
+.accordion-chevron {
+    transition: transform 0.3s;
+}
+.accordion-item.active .accordion-chevron {
+    transform: rotate(180deg);
+}

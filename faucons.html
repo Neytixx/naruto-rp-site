@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centre des Faucons Messagers</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <nav class="border-b border-[#1f1f2e] bg-[#0b0b11]/80 backdrop-blur-md sticky top-0 z-40 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="ninja-font text-xl font-black tracking-widest text-white flex items-center gap-2">
+                SHINOBI<span class="text-[#ff5500] text-glow-orange">RP</span>
+            </a>
+            <div class="hidden md:flex gap-8 text-sm font-semibold uppercase tracking-wider">
+                <a href="index.html" class="nav-link text-zinc-400 hover:text-white">Accueil</a>
+                <a href="faucons.html" class="nav-link active text-white">Faucons</a>
+                <a href="annuaire.html" class="nav-link text-zinc-400 hover:text-white">Annuaire</a>
+                <a href="reglement.html" class="nav-link text-zinc-400 hover:text-white">Règlement</a>
+                <a href="dashboard.html" class="nav-link text-zinc-400 hover:text-white">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-6 py-12">
+        <h2 class="ninja-font text-2xl md:text-4xl text-white font-bold mb-8 uppercase tracking-wider">Messagerie Par Faucons</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Formulaire d'envoi -->
+            <div class="lg:col-span-2 bg-[#0b0b11] border border-[#1f1f2e] p-6 rounded-2xl h-fit">
+                <h3 class="text-lg font-bold text-white mb-6 uppercase tracking-wide flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 bg-[#ff5500] rounded-full"></span> Rédiger un Parchemin
+                </h3>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-zinc-400 uppercase mb-2">Nom du Destinataire</label>
+                        <input type="text" id="faucon-destinataire" placeholder="Ex: Sasuke Uchiha" class="w-full bg-zinc-900 border border-zinc-800 rounded-lg p-3 text-white focus:outline-none focus:border-[#ff5500]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-zinc-400 uppercase mb-2">Message</label>
+                        <textarea id="faucon-message" rows="5" placeholder="Contenu du rouleau secret..." class="w-full bg-zinc-900 border border-zinc-800 rounded-lg p-3 text-white focus:outline-none focus:border-[#ff5500] resize-none"></textarea>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-zinc-400 uppercase mb-2">Vitesse de Vol</label>
+                            <select id="faucon-delai" class="w-full bg-zinc-900 border border-zinc-800 rounded-lg p-3 text-white focus:outline-none focus:border-[#ff5500]">
+                                <option value="5">5 Minutes (Courte distance)</option>
+                                <option value="15">15 Minutes (Distance Moyenne)</option>
+                                <option value="30">30 Minutes (Pays voisin)</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center justify-between bg-zinc-900 border border-zinc-800 rounded-lg p-3 h-[50px] self-end">
+                            <span class="text-xs text-zinc-400 font-semibold uppercase">Priorité Chakra (-50% temps)</span>
+                            <input type="checkbox" id="faucon-prioritaire" class="accent-[#ff5500] w-5 h-5 cursor-pointer">
+                        </div>
+                    </div>
+                    <button onclick="envoyerFaucon()" class="w-full bg-gradient-to-r from-[#ff5500] to-[#660c13] text-white font-bold py-3 px-6 rounded-lg tracking-wider uppercase text-xs mt-4 hover:brightness-110 transition">
+                        Lancer le Faucon Messager 🦅
+                    </button>
+                </div>
+            </div>
+
+            <!-- Historique -->
+            <div class="bg-[#0b0b11] border border-[#1f1f2e] p-6 rounded-2xl">
+                <h3 class="text-lg font-bold text-white mb-6 uppercase tracking-wide">Dernières Missives</h3>
+                <div id="historique-faucons" class="space-y-4">
+                    <!-- Exemple statique avant injection JS -->
+                    <div class="p-4 bg-zinc-900/50 border border-zinc-800 rounded-xl text-xs">
+                        <div class="flex justify-between font-bold text-zinc-300 mb-1">
+                            <span>À : Kakashi Hatake</span>
+                            <span class="text-[#ff5500] animate-pulse">En Vol</span>
+                        </div>
+                        <p class="text-zinc-500 truncate">Le rapport de mission de rang A est...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="border-t border-[#1f1f2e] bg-[#050508] text-center py-6 text-xs text-zinc-600">
+        &copy; 2026 Shinobi RP.
+    </footer>
+
+    <script src="js/faucons.js"></script>
+    <script src="js/particles.js"></script>
+</body>
+</html>

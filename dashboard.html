@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Shinobi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <nav class="border-b border-[#1f1f2e] bg-[#0b0b11]/80 backdrop-blur-md sticky top-0 z-40 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="ninja-font text-xl font-black tracking-widest text-white flex items-center gap-2">
+                SHINOBI<span class="text-[#ff5500] text-glow-orange">RP</span>
+            </a>
+            <div class="hidden md:flex gap-8 text-sm font-semibold uppercase tracking-wider">
+                <a href="index.html" class="nav-link text-zinc-400 hover:text-white">Accueil</a>
+                <a href="faucons.html" class="nav-link text-zinc-400 hover:text-white">Faucons</a>
+                <a href="annuaire.html" class="nav-link text-zinc-400 hover:text-white">Annuaire</a>
+                <a href="reglement.html" class="nav-link text-zinc-400 hover:text-white">Règlement</a>
+                <a href="dashboard.html" class="nav-link active text-white">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-5xl w-full mx-auto px-6 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <!-- Colonne Profil Gauche -->
+            <div class="bg-[#0b0b11] border border-[#1f1f2e] p-6 rounded-2xl text-center h-fit">
+                <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=150" alt="Avatar" class="w-24 h-24 rounded-full mx-auto border-4 border-[#ff5500]/20 object-cover mb-4">
+                <h3 id="dash-full-name" class="text-xl font-bold text-white">Inconnu</h3>
+                <span id="dash-surnom" class="text-xs text-[#ff5500] block mt-0.5">Aucun Surnom</span>
+                
+                <div class="mt-6 pt-6 border-t border-zinc-800 text-left space-y-2 text-xs text-zinc-400">
+                    <div>Village : <span class="text-white font-bold">Konoha</span></div>
+                    <div>Rang : <span class="text-white font-bold">Genin</span></div>
+                </div>
+            </div>
+
+            <!-- Colonne Configuration Droite -->
+            <div class="md:col-span-2 space-y-6">
+                <div class="bg-[#0b0b11] border border-[#1f1f2e] p-6 rounded-2xl">
+                    <h3 class="text-lg font-bold text-white mb-4 uppercase tracking-wide">Paramètres de Correspondance</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-zinc-900/60 p-4 rounded-xl border border-zinc-800">
+                            <label class="flex items-start gap-4 cursor-pointer">
+                                <input type="checkbox" id="dash-toggle-surnom" class="mt-1 accent-[#ff5500] w-5 h-5">
+                                <div>
+                                    <span class="text-sm font-medium text-white block">Signer mes Faucons avec mon Surnom</span>
+                                    <span class="text-xs text-zinc-500 block mt-1">
+                                        Activez cette case pour masquer vos nom et prénom réels lors de l'envoi de lettres. C'est votre pseudonyme RP qui fera office de signature.
+                                    </span>
+                                </div>
+                            </label>
+                        </div>
+                        <button onclick="saveDashPreferences()" class="bg-gradient-to-r from-[#ff5500] to-[#660c13] text-white font-bold text-xs uppercase tracking-widest px-6 py-3 rounded-lg hover:brightness-110 transition">
+                            Sauvegarder les Préférences
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="border-t border-[#1f1f2e] bg-[#050508] text-center py-6 text-xs text-zinc-600">
+        &copy; 2026 Shinobi RP.
+    </footer>
+
+    <script>
+        // Logique spécifique pour relier le dashboard au LocalStorage
+        document.addEventListener("DOMContentLoaded", () => {
+            const data = localStorage.getItem("shinobi_profile");
+            if(data) {
+                const profile = JSON.parse(data);
+                document.getElementById("dash-full-name").innerText = `${profile.prenom} ${profile.nom}`;
+                document.getElementById("dash-surnom").innerText = profile.surnom || "Aucun Surnom";
+                document.getElementById("dash-toggle-surnom").checked = profile.useSurnom;
+            }
+        });
+
+        function saveDashPreferences() {
+            const data = localStorage.getItem("shinobi_profile");
+            if(data) {
+                let profile = JSON.parse(data);
+                profile.useSurnom = document.getElementById("dash-toggle-surnom").checked;
+                localStorage.setItem("shinobi_profile", JSON.stringify(profile));
+                alert("Sceau de préférence mis à jour avec succès !");
+            }
+        }
+    </script>
+    <script src="js/particles.js"></script>
+</body>
+</html>

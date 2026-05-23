@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registre de l'Annuaire Shinobi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <nav class="border-b border-[#1f1f2e] bg-[#0b0b11]/80 backdrop-blur-md sticky top-0 z-40 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="ninja-font text-xl font-black tracking-widest text-white flex items-center gap-2">
+                SHINOBI<span class="text-[#ff5500] text-glow-orange">RP</span>
+            </a>
+            <div class="hidden md:flex gap-8 text-sm font-semibold uppercase tracking-wider">
+                <a href="index.html" class="nav-link text-zinc-400 hover:text-white">Accueil</a>
+                <a href="faucons.html" class="nav-link text-zinc-400 hover:text-white">Faucons</a>
+                <a href="annuaire.html" class="nav-link active text-white">Annuaire</a>
+                <a href="reglement.html" class="nav-link text-zinc-400 hover:text-white">Règlement</a>
+                <a href="dashboard.html" class="nav-link text-zinc-400 hover:text-white">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-6 py-12">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+            <div>
+                <h2 class="ninja-font text-2xl md:text-4xl text-white font-bold uppercase tracking-wider">Annuaire Shinobi</h2>
+                <p class="text-xs text-zinc-400 mt-1">Recensement officiel de tous les ninjas des nations.</p>
+            </div>
+            <!-- Filtre Rapide -->
+            <input type="text" placeholder="Rechercher un ninja..." class="bg-[#0b0b11] border border-[#1f1f2e] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#ff5500] w-full md:w-64">
+        </div>
+
+        <!-- Grille de Profils (Données du JSON) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- Carte Joueur 1 -->
+            <div class="bg-[#0b0b11] border border-[#1f1f2e] rounded-2xl p-5 flex gap-4 items-center relative overflow-hidden group hover:border-[#ff5500]/40 transition">
+                <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=150" alt="Avatar" class="w-16 h-16 rounded-full border-2 border-zinc-800 object-cover">
+                <div>
+                    <div class="text-xs font-black tracking-wider text-[#ff5500]">KONOHA</div>
+                    <h3 class="text-base font-bold text-white group-hover:text-[#ff5500] transition">Naruto Uzumaki</h3>
+                    <div class="text-xs text-zinc-400">Rang : Hokage</div>
+                </div>
+                <span class="absolute top-4 right-4 bg-zinc-900 border border-zinc-800 text-[10px] text-zinc-400 px-2 py-0.5 rounded font-mono">ID #001</span>
+            </div>
+
+            <!-- Carte Joueur 2 -->
+            <div class="bg-[#0b0b11] border border-[#1f1f2e] rounded-2xl p-5 flex gap-4 items-center relative overflow-hidden group hover:border-[#ff5500]/40 transition">
+                <img src="https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?w=150" alt="Avatar" class="w-16 h-16 rounded-full border-2 border-zinc-800 object-cover">
+                <div>
+                    <div class="text-xs font-black tracking-wider text-red-500">NUKENIN</div>
+                    <h3 class="text-base font-bold text-white group-hover:text-red-500 transition">Sasuke Uchiha</h3>
+                    <div class="text-xs text-zinc-400">Rang : Rang S</div>
+                </div>
+                <span class="absolute top-4 right-4 bg-zinc-900 border border-zinc-800 text-[10px] text-zinc-400 px-2 py-0.5 rounded font-mono">ID #002</span>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="border-t border-[#1f1f2e] bg-[#050508] text-center py-6 text-xs text-zinc-600">
+        &copy; 2026 Shinobi RP.
+    </footer>
+
+    <script src="js/particles.js"></script>
+</body>
+</html>
